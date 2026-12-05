@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "name": "endpoint-quorum",
+      "lang": "PowerShell",
+      "area": "Endpoint management",
+      "summary": "Finds devices that Intune, Entra ID and Defender for Endpoint disagree about. Read-only; `Invoke-Quorum -Demo` runs offline.",
+      "readme_url": "https://github.com/Abbasi26/endpoint-quorum/blob/73de39569cb09dd1ce2683a88cc9f8a346e12b71/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["Quorum is a read-only PowerShell module"],
+        "area": ["cross-checks Intune, Entra ID and Defender for Endpoint"],
+        "summary": ["reports where device state disagrees", "`Invoke-Quorum -Demo` runs offline on the bundled synthetic inventory"]
+      }
+    },
+    {
+      "name": "secure-app-factory",
+      "lang": "PowerShell",
+      "area": "Endpoint management",
+      "summary": "Pinned, reproducible Win32 packaging for Intune. SHA-256 and signer pins, PSAppDeployToolkit 4.1, `.intunewin`, CycloneDX SBOM and provenance.",
+      "readme_url": "https://github.com/Abbasi26/secure-app-factory/blob/65aa800240b12acef37f2708b9250daf96b27bdb/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["a PowerShell 7 module"],
+        "area": ["builds a Windows package"],
+        "summary": ["checks the SHA-256 and the Authenticode policy", "can produce an `.intunewin`, a CycloneDX SBOM, and a local provenance record"]
+      }
+    },
+    {
+      "name": "logsieve",
+      "lang": "Python",
+      "area": "Endpoint management",
+      "summary": "Puts ConfigMgr, Intune and Windows logs on one timeline, explains known error codes, and pseudonymises identifiers before sharing.",
+      "readme_url": "https://github.com/Abbasi26/logsieve/blob/363cd7a125286c2e1aa649c0404dfb7c2bfe58ee/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["Python 3.11 or newer"],
+        "area": ["Windows event logs"],
+        "summary": ["puts the lines on one timeline", "matches the codes it knows", "The mapping stays in an encrypted file"]
+      }
+    },
+    {
+      "name": "grundschutz-check",
+      "lang": "PowerShell",
+      "area": "Security and compliance",
+      "summary": "Read-only Windows 11 checks against published hardening recommendations, with a cited evidence report.",
+      "readme_url": "https://github.com/Abbasi26/grundschutz-check/blob/1ec7f651f628c94d5f721910e5eef351ee266ad3/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["PowerShell module"],
+        "area": ["Windows 11 client"],
+        "summary": ["Read-only checks of a Windows 11 client", "with an evidence report"]
+      }
+    },
+    {
+      "name": "certclock",
+      "lang": "Python",
+      "area": "Security and compliance",
+      "summary": "Agentless certificate and CA expiry radar. TLS endpoints, files and internal CAs on one timeline, plus a CI gate.",
+      "readme_url": "https://github.com/Abbasi26/certclock/blob/f0ae231f8f8236c247fcde72be56828bb8ffceb3/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["Python package `certclock`"],
+        "area": ["certificate expiry radar"],
+        "summary": ["TLS endpoints, only files, or only the CA", "puts them on one local timeline", "Gate a pipeline with `certclock check`"]
+      }
+    },
+    {
+      "name": "patchorder",
+      "lang": "Python",
+      "area": "Security and compliance",
+      "summary": "Which CVEs hit the versions you actually run, ranked with exploit status, likelihood and exposure. No scanning.",
+      "readme_url": "https://github.com/Abbasi26/patchorder/blob/d3228e234af4be21acc6d9ca028fe8cf001679ac/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["Python 3.11 or newer"],
+        "area": ["Which public CVEs apply"],
+        "summary": ["what to patch first", "EPSS probability", "does not scan a network"]
+      }
+    },
+    {
+      "name": "runbook-rehearsal",
+      "lang": "Python",
+      "area": "Operations and developer tooling",
+      "summary": "Dry-runs runbooks and flags stale reviews, dead contacts, 404s, missing files and broken scripts, with a freshness score.",
+      "readme_url": "https://github.com/Abbasi26/runbook-rehearsal/blob/e42dd232f42c68560400e0af37eec3924e439340/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["Python 3.11 or newer"],
+        "area": ["incident or operations runbook"],
+        "summary": ["checks the references", "writes a maturity report"]
+      }
+    },
+    {
+      "name": "specfreeze",
+      "lang": "Python",
+      "area": "Operations and developer tooling",
+      "summary": "Freezes design decisions as an interface contract and rejects code that drifts from it.",
+      "readme_url": "https://github.com/Abbasi26/specfreeze/blob/7d60bb5a0067ab47114c70137a0af2edb47adb2b/README.md",
+      "public_checked_on": "2026-12-05",
+      "excerpt": {
+        "lang": ["local Python command-line tool"],
+        "area": ["Freezes design decisions as a contract"],
+        "summary": ["freezes them as a contract", "refuses implementations and repairs that drift from it"]
+      }
+    }
+  ],
+  "external_links": [
+    {"url": "https://github.com/Abbasi26/endpoint-quorum", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/secure-app-factory", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/logsieve", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/grundschutz-check", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/certclock", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/patchorder", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/runbook-rehearsal", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/specfreeze", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://cabforum.org/working-groups/server/baseline-requirements/requirements/", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/Abbasi26/certclock/blob/main/ROADMAP.md", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/TURROKS/CVE_Prioritizer", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/adamgell/cmtraceopen", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://github.com/scipag/HardeningKitty", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://vulnerability.circl.lu/", "checked_on": "2026-12-05", "status": 200},
+    {"url": "https://www.opencve.io/", "checked_on": "2026-12-05", "status": 200}
+  ]
+}
