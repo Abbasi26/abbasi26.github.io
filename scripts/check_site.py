@@ -19,6 +19,17 @@ AREAS = (
     "Security and compliance",
     "Operations and developer tooling",
 )
+PROJECT_SECTIONS = (
+    "The problem",
+    "Who it is for",
+    "How it works",
+    "Key features",
+    "Standards and platforms",
+    "Tech stack, tests and CI",
+    "Limits and next steps",
+    "Links",
+)
+MIN_SECTION_WORDS = 15
 NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 SECRET_QUERY_NAMES = {"access_token", "api_key", "auth", "key", "password", "secret", "token"}
@@ -284,6 +295,68 @@ def check_evidence(root, evidence):
     return sorted(set(findings))
 
 
+class SectionParser(HTMLParser):
+    """Collects the h2 sections of a page: heading, word count and link count."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.sections = []
+        self._heading = None
+        self._ignored = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self._ignored += 1
+        elif tag == "h2":
+            self._heading = []
+            self.sections.append({"title": "", "words": 0, "links": 0})
+        elif tag == "a" and self.sections and dict(attrs).get("href"):
+            self.sections[-1]["links"] += 1
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"} and self._ignored:
+            self._ignored -= 1
+        elif tag == "h2" and self._heading is not None:
+            self.sections[-1]["title"] = _text("".join(self._heading))
+            self._heading = None
+
+    def handle_data(self, data):
+        if self._ignored:
+            return
+        if self._heading is not None:
+            self._heading.append(data)
+        elif self.sections:
+            self.sections[-1]["words"] += len(data.split())
+
+
+def check_project_pages(root, evidence):
+    """Every listed project has a page with all required, non-trivial sections."""
+    root = Path(root)
+    findings = []
+    for item in evidence["projects"]:
+        name = item["name"]
+        page = root / "projects" / name / "index.html"
+        label = f"projects/{name}/index.html"
+        if not page.is_file():
+            findings.append(f"{label}: project page is missing")
+            continue
+        parser = SectionParser()
+        parser.feed(_read_text(page))
+        found = {section["title"]: section for section in parser.sections}
+        for title in PROJECT_SECTIONS:
+            section = found.get(title)
+            if section is None:
+                findings.append(f"{label}: missing section {title!r}")
+            elif title == "Links":
+                if section["links"] < 1:
+                    findings.append(f"{label}: section {title!r} has no links")
+            elif section["words"] < MIN_SECTION_WORDS:
+                findings.append(
+                    f"{label}: section {title!r} has {section['words']} words, expected at least {MIN_SECTION_WORDS}"
+                )
+    return sorted(set(findings))
+
+
 class LinkParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -422,7 +495,11 @@ def main(argv=None):
     try:
         args = parser.parse_args(argv)
         evidence, base_url = _validate_inputs(args.root, args.evidence, args.base_url)
-        findings = check_evidence(args.root, evidence) + check_links(args.root, base_url, evidence)
+        findings = (
+            check_evidence(args.root, evidence)
+            + check_project_pages(args.root, evidence)
+            + check_links(args.root, base_url, evidence)
+        )
     except (InputError, ValueError) as exc:
         print(f"input: {exc}", file=sys.stderr)
         return 2

@@ -2,7 +2,7 @@
 - name: endpoint-quorum
   lang: PowerShell
   area: Endpoint management
-  summary: Finds devices that Intune, Entra ID and Defender for Endpoint disagree about. Read-only; `Invoke-Quorum -Demo` runs offline.
+  summary: Finds devices that Intune, Entra ID and Defender for Endpoint disagree about. Read-only, 19 starter rules; `Invoke-Quorum -Demo` runs offline.
 - name: secure-app-factory
   lang: PowerShell
   area: Endpoint management
@@ -10,24 +10,24 @@
 - name: logsieve
   lang: Python
   area: Endpoint management
-  summary: Puts ConfigMgr, Intune and Windows logs on one timeline, explains known error codes, and pseudonymises identifiers before sharing.
+  summary: Puts ConfigMgr, Intune and Windows event logs on one timeline, explains known error codes offline, and redacts identifiers before a report leaves the machine.
 - name: grundschutz-check
   lang: PowerShell
   area: Security and compliance
-  summary: Read-only Windows 11 checks against published hardening recommendations, with a cited evidence report.
+  summary: Read-only Windows 11 checks against BSI IT-Grundschutz and Grundschutz++ recommendations, with a cited evidence report. 63 checks.
 - name: certclock
   lang: Python
   area: Security and compliance
-  summary: Agentless certificate and CA expiry radar. TLS endpoints, files and internal CAs on one timeline, plus a CI gate.
+  summary: Agentless certificate expiry radar. TLS endpoints, files, Windows stores, ADCS and Linux hosts on one timeline, shows which leaf expires with its CA, plus a CI gate.
 - name: patchorder
   lang: Python
   area: Security and compliance
-  summary: Which CVEs hit the versions you actually run, ranked with exploit status, likelihood and exposure. No scanning.
+  summary: Which CVEs hit the versions you actually run, ranked with CISA KEV, EPSS and exposure. No scanning.
 - name: runbook-rehearsal
   lang: Python
   area: Operations and developer tooling
-  summary: Dry-runs runbooks and flags stale reviews, dead contacts, 404s, missing files and broken scripts, with a freshness score.
+  summary: Dry-runs runbooks and flags stale reviews, dead contacts, 404s, missing files and broken scripts, with a maturity report for NIS2, ISO/IEC 27001 and BSI IT-Grundschutz conversations.
 - name: specfreeze
   lang: Python
   area: Operations and developer tooling
-  summary: Freezes design decisions as an interface contract and rejects code that drifts from it.
+  summary: Ask design questions first, freeze the interface contract, reject generated code that drifts from it.

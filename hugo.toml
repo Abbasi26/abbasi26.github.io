@@ -6,7 +6,7 @@ enableRobotsTXT = true
 summaryLength = 40
 
 [params]
-  description = "Read-only-by-default tools for IT operations: endpoint state, certificates, patch priorities, runbooks, logs and AI-assisted coding. Write-ups and release notes."
+  description = "Read-only-by-default tools for IT operations: endpoint state, certificates, patch priorities, runbooks, logs and interface contracts. Project pages, write-ups and release notes."
   author = "Wasaf Abbasi"
   github = "https://github.com/Abbasi26"
 
@@ -34,6 +34,10 @@ summaryLength = 40
     name = "Projects"
     pageRef = "/"
     weight = 10
+  [[menus.main]]
+    name = "Project pages"
+    pageRef = "/projects"
+    weight = 15
   [[menus.main]]
     name = "Writing"
     pageRef = "/posts"

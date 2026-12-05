@@ -4,8 +4,24 @@
   {{- if eq .Section "posts" }}
   <p class="meta">{{ .Date.Format "2 January 2006" }} · {{ .ReadingTime }} min read{{ with .Params.repo }} · <a href="https://github.com/Abbasi26/{{ . }}">Abbasi26/{{ . }}</a>{{ end }}</p>
   {{- end }}
+  {{- if eq .Section "projects" }}
+  <p class="meta">{{ .Params.lang }} · {{ .Params.area }} · version {{ .Params.version }} · MIT</p>
+  {{- end }}
   {{- with .Params.image }}<img src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
   {{ .Content }}
+  {{- if eq .Section "projects" }}
+  <h2 id="links">Links</h2>
+  <ul class="links">
+    <li><a href="https://github.com/Abbasi26/{{ .Params.repo }}">Repository: Abbasi26/{{ .Params.repo }}</a></li>
+    <li><a href="https://github.com/Abbasi26/{{ .Params.repo }}/blob/main/README.md">README</a></li>
+    <li><a href="https://github.com/Abbasi26/{{ .Params.repo }}/blob/main/ROADMAP.md">Roadmap</a></li>
+    <li><a href="https://github.com/Abbasi26/{{ .Params.repo }}/blob/main/docs/media/brag.mp4">Demo video (MP4 in the repository)</a></li>
+    {{- with .Params.post }}{{ with site.GetPage . }}
+    <li>Write-up: <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}{{ end }}
+    <li><a href="{{ "projects/" | relURL }}">All project pages</a></li>
+  </ul>
+  {{- end }}
   {{- with .GetTerms "tags" }}
   <p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>
   {{- end }}

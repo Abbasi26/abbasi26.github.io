@@ -9,7 +9,7 @@
   <table>
     {{- range where hugo.Data.projects "area" $area }}
     <tr>
-      <td><a href="https://github.com/Abbasi26/{{ .name }}"><strong>{{ .name }}</strong></a><br><span class="meta">{{ .lang }}</span></td>
+      <td><a href="https://github.com/Abbasi26/{{ .name }}"><strong>{{ .name }}</strong></a><br><span class="meta">{{ .lang }}</span><br><a class="more" href="{{ printf "projects/%s/" .name | relURL }}">Project page</a></td>
       <td>{{ .summary | markdownify }}</td>
     </tr>
     {{- end }}
