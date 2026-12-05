@@ -41,6 +41,7 @@ class SiteFixture:
             <link href="assets/site.css" rel="stylesheet"></body></html>""",
             encoding="utf-8",
         )
+        self.write_project_page("alpha")
         (root / "index.xml").write_text(
             """<?xml version="1.0"?><rss><channel>
             <link>https://site.example/base/</link>
@@ -71,6 +72,21 @@ class SiteFixture:
                 {"url": "https://outside.example/guide#start", "checked_on": "2026-12-05", "status": 299},
             ],
         }
+
+    def write_project_page(self, name, omit=(), short=()):
+        checker = load_checker()
+        body = []
+        for title in checker.PROJECT_SECTIONS:
+            if title in omit:
+                continue
+            if title == "Links":
+                body.append(f'<h2 id="links">{title}</h2><ul><li><a href="https://code.example/owner/{name}">Repository</a></li></ul>')
+            else:
+                words = "word " * (3 if title in short else 20)
+                body.append(f"<h2>{title}</h2><p>{words}</p>")
+        page = self.root / "projects" / name / "index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text("<!doctype html><html><body>" + "".join(body) + "</body></html>", encoding="utf-8")
 
     def write_evidence(self) -> Path:
         path = self.root / "evidence.json"
@@ -173,6 +189,40 @@ class CheckSiteTests(unittest.TestCase):
         self.site.evidence["projects"].append(second)
         findings = checker.check_evidence(self.root, self.site.evidence)
         self.assertTrue(any("row" in finding for finding in findings))
+
+    def test_project_pages_must_exist_with_every_section(self):
+        checker = load_checker()
+        self.assertEqual([], checker.check_project_pages(self.root, self.site.evidence))
+
+        (self.root / "projects" / "alpha" / "index.html").unlink()
+        findings = checker.check_project_pages(self.root, self.site.evidence)
+        self.assertEqual(["projects/alpha/index.html: project page is missing"], findings)
+
+        self.site.write_project_page("alpha", omit=("How it works",))
+        findings = checker.check_project_pages(self.root, self.site.evidence)
+        self.assertEqual(["projects/alpha/index.html: missing section 'How it works'"], findings)
+
+    def test_project_pages_reject_thin_sections_and_empty_link_lists(self):
+        checker = load_checker()
+        self.site.write_project_page("alpha", short=("Key features",))
+        findings = checker.check_project_pages(self.root, self.site.evidence)
+        self.assertEqual(1, len(findings))
+        self.assertIn("'Key features' has 3 words", findings[0])
+
+        page = self.root / "projects" / "alpha" / "index.html"
+        page.write_text(page.read_text(encoding="utf-8").replace("<a href", "<span data-x"), encoding="utf-8")
+        findings = checker.check_project_pages(self.root, self.site.evidence)
+        self.assertTrue(any("'Links' has no links" in finding for finding in findings))
+
+    def test_main_reports_a_missing_project_page(self):
+        checker = load_checker()
+        evidence_path = self.site.write_evidence()
+        (self.root / "projects" / "alpha" / "index.html").unlink()
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            result = checker.main([str(self.root), str(evidence_path), "--base-url", "https://site.example/base/"])
+        self.assertEqual(1, result)
+        self.assertIn("project page is missing", stderr.getvalue())
 
     def test_bad_inputs_return_two_and_findings_return_one(self):
         checker = load_checker()
