@@ -1,5 +1,18 @@
 {{ define "main" }}
 <section class="intro">{{ .Content }}</section>
+<section aria-labelledby="start-by-task">
+  <h2 id="start-by-task">Start with a task</h2>
+  <ul>
+    <li><a href="{{ "projects/endpoint-quorum/" | relURL }}">Compare device records in Intune, Entra ID and Defender</a></li>
+    <li><a href="{{ "projects/secure-app-factory/" | relURL }}">Build a repeatable, hash-pinned Win32 package</a></li>
+    <li><a href="{{ "projects/logsieve/" | relURL }}">Reconstruct a Windows incident from multiple logs</a></li>
+    <li><a href="{{ "projects/grundschutz-check/" | relURL }}">Collect Windows hardening evidence</a></li>
+    <li><a href="{{ "projects/certclock/" | relURL }}">Catch certificate and CA expiry</a></li>
+    <li><a href="{{ "projects/patchorder/" | relURL }}">Prioritize patches for deployed versions</a></li>
+    <li><a href="{{ "projects/runbook-rehearsal/" | relURL }}">Check a runbook before relying on it</a></li>
+    <li><a href="{{ "projects/specfreeze/" | relURL }}">Keep code aligned with a written interface contract</a></li>
+  </ul>
+</section>
 <section class="projects">
   <h2>Projects</h2>
   {{- $areas := slice "Endpoint management" "Security and compliance" "Operations and developer tooling" }}
