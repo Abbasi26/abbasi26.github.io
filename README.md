@@ -10,6 +10,17 @@ Built with [Hugo](https://gohugo.io) (no theme, no JavaScript). RSS: `/index.xml
 hugo server
 ```
 
+## Local checks
+
+Requires Hugo 0.169.0 and Python 3.11 or newer. The checks are offline and use only the Python standard library.
+
+```sh
+python3 -m unittest discover -s tests -v
+hugo --gc --minify --panicOnWarning
+SITE_BASE_URL="$(python3 -c 'import tomllib; print(tomllib.load(open("hugo.toml", "rb"))["baseURL"])')"
+python3 scripts/check_site.py public data/site-evidence.json --base-url "$SITE_BASE_URL"
+```
+
 ## Deploy
 
 `.github/workflows/pages.yml` builds on every push and pull request. It deploys to GitHub Pages only after Pages is enabled under **Settings → Pages → Build and deployment → Source: GitHub Actions**; before that the deploy job is skipped.
