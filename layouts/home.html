@@ -1,4 +1,5 @@
 {{ define "main" }}
+<h1>Choose an operations tool</h1>
 <section class="intro">{{ .Content }}</section>
 <section aria-labelledby="start-by-task">
   <h2 id="start-by-task">Start with a task</h2>
@@ -13,13 +14,29 @@
     <li><a href="{{ "projects/specfreeze/" | relURL }}">Keep code aligned with a written interface contract</a></li>
   </ul>
 </section>
+<section class="pilot" aria-labelledby="pilot-title">
+  <h2 id="pilot-title">Try a tool offline</h2>
+  <p>Use the project’s demo data first. Pick a result you can verify before connecting a real inventory.</p>
+  <details>
+    <summary>Device inventory and compliance</summary>
+    <p>Choose one device. Compare the identifiers in the source exports. Check how a missing source affects the finding. Keep the reversal map separate from any redacted report.</p>
+  </details>
+  <details>
+    <summary>Certificates and patch planning</summary>
+    <p>Check one expiry date against the certificate and one affected version against the inventory. Assign an owner to unresolved items before using the report to schedule work.</p>
+  </details>
+  <details>
+    <summary>Packaging and runbooks</summary>
+    <p>Compare the installer hash with the pinned value. Ask a second operator to walk through the rollback instructions in an isolated test environment.</p>
+  </details>
+</section>
 <section class="projects">
   <h2>Projects</h2>
   {{- $areas := slice "Endpoint management" "Security and compliance" "Operations and developer tooling" }}
   {{- range $areas }}
   {{- $area := . }}
   <h3>{{ $area }}</h3>
-  <table>
+  <table aria-label="{{ $area }}">
     {{- range where hugo.Data.projects "area" $area }}
     <tr>
       <td><a href="https://github.com/Abbasi26/{{ .name }}"><strong>{{ .name }}</strong></a><br><span class="meta">{{ .lang }}</span><br><a class="more" href="{{ printf "projects/%s/" .name | relURL }}">Project page</a></td>
