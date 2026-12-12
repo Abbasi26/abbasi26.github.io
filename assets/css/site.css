@@ -24,3 +24,20 @@ img { max-width:100%; height:auto; border-radius:6px; }
 .more { font-size:.9rem; }
 .links { padding-left:1.2rem; }
 h2 { margin-top:2rem; }
+
+.skip { position:absolute; left:-10000px; }
+.skip:focus { left:1rem; top:1rem; padding:.75rem; background:var(--bg); z-index:1; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.pilot { margin-top:2rem; background:var(--code); padding:1.25rem; border-radius:.6rem; }
+.pilot h2 { margin:0; }
+.pilot details { border-top:1px solid var(--line); }
+.pilot summary { padding:.75rem 0; cursor:pointer; font-weight:600; color:var(--accent); }
+.pilot details p { margin:.25rem 0 1rem; }
+body { overflow-wrap:anywhere; }
+@media (max-width:36rem) {
+  .site-header nav { display:flex; flex-wrap:wrap; gap:.75rem; }
+  .site-header nav a { margin-left:0; }
+  .projects td { display:block; padding:.25rem 0; }
+  .projects td:first-child { padding-top:1rem; border-bottom:0; }
+  .projects td:last-child { padding-bottom:1rem; }
+}
