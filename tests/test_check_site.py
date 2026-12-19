@@ -214,6 +214,61 @@ class CheckSiteTests(unittest.TestCase):
         findings = checker.check_project_pages(self.root, self.site.evidence)
         self.assertTrue(any("'Links' has no links" in finding for finding in findings))
 
+    def test_footer_links_and_text_outside_article_do_not_satisfy_sections(self):
+        checker = load_checker()
+        body = []
+        for title in checker.PROJECT_SECTIONS:
+            if title == "Links":
+                body.append(f'<h2 id="links">{title}</h2><ul></ul>')
+            elif title == "Limits and next steps":
+                body.append(f"<h2>{title}</h2><p>only five words are here</p>")
+            else:
+                body.append(f"<h2>{title}</h2><p>{'word ' * 20}</p>")
+        page = self.root / "projects" / "alpha" / "index.html"
+        # Wrapped in <article> followed by <footer> with links and text.
+        page.write_text(
+            "<!doctype html><html><body><article>"
+            + "".join(body)
+            + '</article><footer><p>'
+            + "footer " * 20
+            + '</p><a href="https://code.example/owner/alpha">Footer link</a></footer></body></html>',
+            encoding="utf-8",
+        )
+        findings = checker.check_project_pages(self.root, self.site.evidence)
+        self.assertIn("projects/alpha/index.html: section 'Links' has no links", findings)
+        self.assertTrue(any("'Limits and next steps' has 5 words" in f for f in findings))
+
+        # Without <article> wrapper, <footer> still terminates section collection.
+        page.write_text(
+            "<!doctype html><html><body>"
+            + "".join(body)
+            + '<footer><a href="https://code.example/owner/alpha">Footer link</a></footer></body></html>',
+            encoding="utf-8",
+        )
+        findings = checker.check_project_pages(self.root, self.site.evidence)
+        self.assertIn("projects/alpha/index.html: section 'Links' has no links", findings)
+
+    def test_article_footer_does_not_hide_following_sections(self):
+        checker = load_checker()
+        parser = checker.SectionParser()
+        parser.feed(
+            '<article><h2>First</h2><p>one</p>'
+            '<footer><a href="/unused/">footer link</a></footer>'
+            '<h2>Second</h2><p>two</p></article>'
+        )
+        self.assertEqual(["First", "Second"], [section["title"] for section in parser.sections])
+        self.assertEqual(0, parser.sections[0]["links"])
+
+    def test_link_check_compares_host_case_insensitively(self):
+        checker = load_checker()
+        index = self.root / "index.html"
+        index.write_text(
+            index.read_text(encoding="utf-8") + '<a href="https://SITE.EXAMPLE/base/docs/">Docs upper</a>',
+            encoding="utf-8",
+        )
+        findings = checker.check_links(self.root, "https://site.example/base/", self.site.evidence)
+        self.assertEqual([], findings)
+
     def test_main_reports_a_missing_project_page(self):
         checker = load_checker()
         evidence_path = self.site.write_evidence()
