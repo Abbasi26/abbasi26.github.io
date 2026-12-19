@@ -303,11 +303,40 @@ class SectionParser(HTMLParser):
         self.sections = []
         self._heading = None
         self._ignored = 0
+        self._article_depth = 0
+        self._footer_depth = 0
+        self._seen_article = False
+        self._stopped = False
 
     def handle_starttag(self, tag, attrs):
         if tag in {"script", "style"}:
             self._ignored += 1
-        elif tag == "h2":
+            return
+        if self._ignored:
+            return
+        if self._footer_depth:
+            if tag == "footer":
+                self._footer_depth += 1
+            return
+        if tag == "article":
+            if not self._seen_article:
+                self.sections = []
+                self._heading = None
+                self._seen_article = True
+                self._stopped = False
+            if self._seen_article and not self._stopped:
+                self._article_depth += 1
+            return
+        if tag == "footer":
+            if self._article_depth:
+                self._footer_depth = 1
+            else:
+                self._heading = None
+                self._stopped = True
+            return
+        if self._stopped:
+            return
+        if tag == "h2":
             self._heading = []
             self.sections.append({"title": "", "words": 0, "links": 0})
         elif tag == "a" and self.sections and dict(attrs).get("href"):
@@ -316,12 +345,27 @@ class SectionParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag in {"script", "style"} and self._ignored:
             self._ignored -= 1
-        elif tag == "h2" and self._heading is not None:
+            return
+        if self._ignored:
+            return
+        if self._footer_depth:
+            if tag == "footer":
+                self._footer_depth -= 1
+            return
+        if tag == "article" and self._article_depth:
+            self._article_depth -= 1
+            if not self._article_depth:
+                self._heading = None
+                self._stopped = True
+            return
+        if self._stopped:
+            return
+        if tag == "h2" and self._heading is not None:
             self.sections[-1]["title"] = _text("".join(self._heading))
             self._heading = None
 
     def handle_data(self, data):
-        if self._ignored:
+        if self._ignored or self._footer_depth or self._stopped:
             return
         if self._heading is not None:
             self._heading.append(data)
@@ -450,7 +494,7 @@ def check_links(root, base_url, evidence):
             if parsed.scheme not in {"http", "https"}:
                 findings.add(f"{source_name}: {raw}: unsupported scheme")
                 continue
-            if (parsed.scheme, parsed.netloc) != (base.scheme, base.netloc):
+            if (parsed.scheme.lower(), parsed.netloc.lower()) != (base.scheme.lower(), base.netloc.lower()):
                 if absolute not in confirmed:
                     findings.add(f"{source_name}: {absolute}: external link is not confirmed")
                 continue
